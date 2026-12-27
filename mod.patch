@@ -1,0 +1,506 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 55ae3fb..8a8ad07 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -26,6 +26,15 @@ android {
+         buildConfigField "String", "EMAIL", '"' + appDevEmail + '"'
+     }
+ 
++    signingConfigs {
++        debug {
++            storeFile file('mod-debug.keystore')
++            storePassword 'android'
++            keyAlias 'androiddebugkey'
++            keyPassword 'android'
++        }
++    }
++
+     buildTypes {
+         debug {
+             applicationIdSuffix ".indev"
+diff --git a/android/mod-debug.keystore b/android/mod-debug.keystore
+new file mode 100644
+index 0000000000000000000000000000000000000000..ebc842936879cef1856805221fd7d4ffa6f41829
+GIT binary patch
+literal 2602
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/build.gradle b/build.gradle
+index 9da2a4c..cbd5f8f 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -11,7 +11,7 @@ buildscript {
+ allprojects {
+ 
+     ext {
+-        appName = 'Shattered Pixel Dungeon'
++        appName = 'PD Necromancer'
+         appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+         appDevEmail = 'Evan@ShatteredPixel.com'
+ 
+diff --git a/core/src/main/assets/messages/actors/actors.properties b/core/src/main/assets/messages/actors/actors.properties
+index d3a9652..5bf8fb8 100644
+--- a/core/src/main/assets/messages/actors/actors.properties
++++ b/core/src/main/assets/messages/actors/actors.properties
+@@ -1926,3 +1926,14 @@ actors.char.defeat=you defeated %s.
+ actors.char.def_verb=dodged
+ actors.char.invulnerable=invulnerable
+ actors.char.immune=immune
++
++actors.mobs.citywatch.name=стражник
++actors.mobs.citywatch.desc=Городской стражник, спустившийся за тобой. Объяснения его не интересуют.
++actors.mobs.risencorpse.name=поднятый мертвец
++actors.mobs.risencorpse.desc=Творение некроманта. Когда-то это был человек.
++actors.mobs.npcs.bountyhunter.name=охотник за головами
++actors.mobs.npcs.bountyhunter.offer=Спокойно, я не за тобой. Мне нужен некромант: он хочет открыть портал в ад.\n\nНайди его и убей, а я договорюсь о твоей свободе. Для начала упокой его мертвецов на этом этаже.
++actors.mobs.npcs.bountyhunter.progress=Мертвецы ещё ходят. Добей всех и возвращайся.
++actors.mobs.npcs.bountyhunter.reward=Чисто сработано. Держи свиток, пригодится.\n\nСлед некроманта ведёт вниз. Встретимся там.
++actors.mobs.npcs.bountyhunter.later=Не теряй время. Некромант ждать не будет.
++actors.mobs.npcs.bountyhunter.done=Все мертвецы упокоены. Вернись к охотнику за головами.
+diff --git a/core/src/main/assets/messages/actors/actors_ru.properties b/core/src/main/assets/messages/actors/actors_ru.properties
+index a46a323..abbb583 100644
+--- a/core/src/main/assets/messages/actors/actors_ru.properties
++++ b/core/src/main/assets/messages/actors/actors_ru.properties
+@@ -814,12 +814,12 @@ actors.hero.heroclass.mage_desc_short=Маг - специалист по вол
+ actors.hero.heroclass.mage_desc=Маг начинает с _уникальным посохом_, который заряжается значительно быстрее, чем палочка, и имеет на 1 заряд больше. Посох может быть наделен силой любой палочки, которую он найдет в подземелье.\n\nМаг начинает с _посохом магической стрелы_, тканой бронёй, бурдюком и бархатным мешочком.\n\nМаг автоматически опознаёт:\n_-_ Свиток Опознания\n_-_ Зелье Алхимического Огня\n_-_ Свиток Улучшения
+ actors.hero.heroclass.mage_unlock=Чтобы разблокировать Мага, _используйте свиток улучшения, чтобы сделать предмет сильнее._
+ 
+-actors.hero.heroclass.rogue=разбойник
++actors.hero.heroclass.rogue=вор
+ actors.hero.heroclass.rogue_desc_short=Разбойник - мастер скрытого боя, способен уклоняться от атак врагов и бить исподтишка, используя свой _уникальный Плащ Теней._ Он также _замечает секреты и ловушки_ на большем расстоянии.
+ actors.hero.heroclass.rogue_desc=Разбойник начинает с уникальным _Плащом Теней_, который он может использовать, чтобы стать невидимым по своему желанию.\n\nРазбойник _замечает секреты и ловушки_ на большем расстоянии.\n\nРазбойник также начинает с _кинжалом_, _тремя метательными ножами_, тканой бронёй, бурдюком и бархатным мешочком.\n\nРазбойник автоматически опознаёт:\n_-_ Свиток Опознания\n_-_ Зелье Невидимости\n_-_ Свиток Магической Карты
+ actors.hero.heroclass.rogue_unlock=Чтобы разблокировать Разбойника, _совершите 10 неожиданных атак в одном забеге._
+ 
+-actors.hero.heroclass.huntress=охотница
++actors.hero.heroclass.huntress=охотник
+ actors.hero.heroclass.huntress_desc_short=Охотница - эксперт дальнего боя, а также владеет своим _уникальным магическим луком_ с бесконечными стрелами. Она также может ходить в высокой траве, _не вытаптывая её._
+ actors.hero.heroclass.huntress_desc=Охотница начинает с уникальным _Луком Духов_, который может стрелять бесконечным количеством колдовских стрел.\n\nОхотница может ходить в высокой траве, _не вытаптывая её_.\n\nОхотница также начинает с парой _шипованных перчаток_, тканой броней, бурдюком, и бархатным мешочком.\n\nОхотница автоматически опознаёт:\n_-_ Свиток Опознания\n_-_ Зелье Ментального Зрения\n_-_ Свиток Колыбельной
+ actors.hero.heroclass.huntress_unlock=Чтобы разблокировать Охотницу, _ударьте 10 раз по противникам с помощью метательного оружия._
+diff --git a/core/src/main/assets/messages/journal/journal_ru.properties b/core/src/main/assets/messages/journal/journal_ru.properties
+index de2cec0..4275a59 100644
+--- a/core/src/main/assets/messages/journal/journal_ru.properties
++++ b/core/src/main/assets/messages/journal/journal_ru.properties
+@@ -86,9 +86,9 @@ journal.document.alchemy_guide.spells.body=Заклинания имеют фо
+ journal.document.intros.title=Введение в регионы
+ journal.document.intros.discover_hint=Вы можете найти этот текст при входе в определённый регион впервые.
+ journal.document.intros.dungeon.title=Подземелье
+-journal.document.intros.dungeon.body=Ещё до вас многие герои рисковали своей жизнью в Подземелье, и большинство из них пропало там без вести.\n\nЛегенды гласят, что в самом низу Подземелья много лет скрывается Древнее зло, охраняющее всемогущий Амулет Индора. Тёмная энергия до сих пор стремится из этих глубин к городу.\n\nВы готовы покорить Подземелье и стать первым, кто вернулся наверх с Амулетом? Пора начинать приключение!
++journal.document.intros.dungeon.body=Тебя взяли под стражу по подозрению в краже. Ты не стал ждать суда: вырвался и побежал.\n\nСтражники кричат за спиной, впереди тупик и открытый люк канализации. Выбора нет. Ты прыгаешь.\n\nГде-то глубоко внизу некромант готовится открыть портал в ад.
+ journal.document.intros.sewers.title=Канализация
+-journal.document.intros.sewers.body=Верхние уровни Подземелья - не что иное, чем городская канализация.\n\nТёмная энергия снизу заставляет когда-то безобидных существ становиться сильнее и агрессивнее. Городские власти были вынуждены посылать патрули на глубину, чтобы обеспечить безопасность жителям наверху.\n\nТут небезопасно, зато тёмная магия из глубин здесь пока слаба.
++journal.document.intros.sewers.body=Ты приземлился в вонючую воду. Люк над головой далеко, а стража уже отправляет вниз патрули.\n\nСреди крыс и слизней бродят мертвецы. Кто-то их поднял.\n\nГоворят, по этим туннелям ходит охотник за головами. Возможно, он ищет не тебя.
+ journal.document.intros.prison.title=Тюрьма
+ journal.document.intros.prison.body=Много лет назад эта тюрьма была построена для особо опасных преступников. Жестко контролируемая и надежная, она содержала в себе самых опасных злодеев со всей земли.\n\nНо со временем темное влияние стало просачиваться сюда, извращая разум как стражей, так и узников.\n\nВ ответ на нарастающий хаос город запечатал всю тюрьму. Никто не знает, что случилось с теми, кто остался умирать в её застенках...
+ journal.document.intros.caves.title=Пещеры
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Dungeon.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Dungeon.java
+index 1c02505..d3bea38 100644
+--- a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Dungeon.java
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Dungeon.java
+@@ -21,6 +21,7 @@
+ 
+ package com.shatteredpixel.shatteredpixeldungeon;
+ 
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.BountyHunter;
+ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
+@@ -274,6 +275,7 @@ public class Dungeon {
+ 		chapters = new HashSet<>();
+ 		
+ 		Ghost.Quest.reset();
++		BountyHunter.Quest.reset();
+ 		Wandmaker.Quest.reset();
+ 		Blacksmith.Quest.reset();
+ 		Imp.Quest.reset();
+@@ -663,6 +665,7 @@ public class Dungeon {
+ 			Wandmaker	.Quest.storeInBundle( quests );
+ 			Blacksmith	.Quest.storeInBundle( quests );
+ 			Imp			.Quest.storeInBundle( quests );
++			BountyHunter.Quest.storeInBundle( quests );
+ 			bundle.put( QUESTS, quests );
+ 			
+ 			SpecialRoom.storeRoomsInBundle( bundle );
+@@ -766,11 +769,13 @@ public class Dungeon {
+ 			Bundle quests = bundle.getBundle( QUESTS );
+ 			if (!quests.isNull()) {
+ 				Ghost.Quest.restoreFromBundle( quests );
++				BountyHunter.Quest.restoreFromBundle( quests );
+ 				Wandmaker.Quest.restoreFromBundle( quests );
+ 				Blacksmith.Quest.restoreFromBundle( quests );
+ 				Imp.Quest.restoreFromBundle( quests );
+ 			} else {
+ 				Ghost.Quest.reset();
++				BountyHunter.Quest.reset();
+ 				Wandmaker.Quest.reset();
+ 				Blacksmith.Quest.reset();
+ 				Imp.Quest.reset();
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/CityWatch.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/CityWatch.java
+new file mode 100644
+index 0000000..561b118
+--- /dev/null
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/CityWatch.java
+@@ -0,0 +1,31 @@
++/*
++ * Mod for Shattered Pixel Dungeon, GPL-3.0-or-later
++ */
++package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
++
++import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
++import com.shatteredpixel.shatteredpixeldungeon.sprites.GuardSprite;
++import com.watabou.utils.Random;
++
++public class CityWatch extends Mob {
++
++	{
++		spriteClass = GuardSprite.class;
++
++		HP = HT = 14;
++		defenseSkill = 5;
++
++		EXP = 2;
++		maxLvl = 8;
++	}
++
++	@Override
++	public int damageRoll() {
++		return Random.NormalIntRange( 1, 5 );
++	}
++
++	@Override
++	public int attackSkill( Char target ) {
++		return 10;
++	}
++}
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/RisenCorpse.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/RisenCorpse.java
+new file mode 100644
+index 0000000..88a5447
+--- /dev/null
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/RisenCorpse.java
+@@ -0,0 +1,42 @@
++/*
++ * Mod for Shattered Pixel Dungeon, GPL-3.0-or-later
++ */
++package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
++
++import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
++import com.shatteredpixel.shatteredpixeldungeon.sprites.SkeletonSprite;
++import com.watabou.utils.Random;
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.BountyHunter;
++
++public class RisenCorpse extends Mob {
++
++	{
++		spriteClass = SkeletonSprite.class;
++
++		HP = HT = 12;
++		defenseSkill = 3;
++
++		EXP = 2;
++		maxLvl = 8;
++	}
++
++	@Override
++	public int damageRoll() {
++		return Random.NormalIntRange( 1, 5 );
++	}
++
++	@Override
++	public int attackSkill( Char target ) {
++		return 9;
++	}
++
++	{
++		properties.add( Property.UNDEAD );
++	}
++
++	@Override
++	public void die( Object cause ) {
++		super.die( cause );
++		BountyHunter.Quest.corpseKilled();
++	}
++}
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/npcs/BountyHunter.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/npcs/BountyHunter.java
+new file mode 100644
+index 0000000..fda121e
+--- /dev/null
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/npcs/BountyHunter.java
+@@ -0,0 +1,158 @@
++/*
++ * Mod for Shattered Pixel Dungeon, GPL-3.0-or-later
++ */
++package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
++
++import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
++import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
++import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CityWatch;
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RisenCorpse;
++import com.shatteredpixel.shatteredpixeldungeon.items.Item;
++import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
++import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
++import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
++import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
++import com.shatteredpixel.shatteredpixeldungeon.sprites.BanditSprite;
++import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
++import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest;
++import com.watabou.noosa.Game;
++import com.watabou.utils.Bundle;
++import com.watabou.utils.Callback;
++
++public class BountyHunter extends NPC {
++
++	{
++		spriteClass = BanditSprite.class;
++		properties.add( Property.IMMOVABLE );
++	}
++
++	@Override
++	public int defenseSkill( Char enemy ) {
++		return INFINITE_EVASION;
++	}
++
++	@Override
++	protected Char chooseEnemy() {
++		return null;
++	}
++
++	@Override
++	public void damage( int dmg, Object src ) {
++		//the hunter cannot be hurt
++	}
++
++	@Override
++	public boolean add( Buff buff ) {
++		return false;
++	}
++
++	@Override
++	public boolean reset() {
++		return true;
++	}
++
++	@Override
++	public boolean interact( Char c ) {
++		sprite.turnTo( pos, c.pos );
++		if (c != Dungeon.hero) {
++			return super.interact( c );
++		}
++
++		String key;
++		if (!Quest.given) {
++			Quest.given = true;
++			key = "offer";
++		} else if (Quest.killed < Quest.total) {
++			key = "progress";
++		} else if (!Quest.rewarded) {
++			Quest.rewarded = true;
++			Item reward = new ScrollOfUpgrade().identify();
++			if (!reward.collect()) {
++				Dungeon.level.drop( reward, Dungeon.hero.pos ).sprite.drop();
++			}
++			key = "reward";
++		} else {
++			key = "later";
++		}
++
++		final String text = Messages.get( this, key );
++		Game.runOnRenderThread( new Callback() {
++			@Override
++			public void call() {
++				GameScene.show( new WndQuest( BountyHunter.this, text ) );
++			}
++		} );
++		return true;
++	}
++
++	public static class Quest {
++
++		private static boolean spawned;
++		private static boolean given;
++		private static boolean rewarded;
++		private static int killed;
++		private static int total;
++
++		public static void reset() {
++			spawned = given = rewarded = false;
++			killed = total = 0;
++		}
++
++		public static void spawn( Level level ) {
++			if (spawned || Dungeon.depth != 2) return;
++
++			BountyHunter hunter = new BountyHunter();
++			if (!place( level, hunter )) return;
++			spawned = true;
++
++			for (int i = 0; i < 3; i++) {
++				if (place( level, new RisenCorpse() )) total++;
++			}
++			for (int i = 0; i < 2; i++) {
++				place( level, new CityWatch() );
++			}
++		}
++
++		private static boolean place( Level level, Mob mob ) {
++			int cell = level.randomRespawnCell( mob );
++			//level.mobs are not actors yet, so occupancy has to be checked by hand
++			if (cell == -1 || level.findMob( cell ) != null) return false;
++			mob.pos = cell;
++			level.mobs.add( mob );
++			return true;
++		}
++
++		public static void corpseKilled() {
++			killed++;
++			if (given && killed == total) {
++				GLog.p( Messages.get( BountyHunter.class, "done" ) );
++			}
++		}
++
++		private static final String NODE = "bountyHunter";
++
++		public static void storeInBundle( Bundle bundle ) {
++			Bundle node = new Bundle();
++			node.put( "spawned", spawned );
++			node.put( "given", given );
++			node.put( "rewarded", rewarded );
++			node.put( "killed", killed );
++			node.put( "total", total );
++			bundle.put( NODE, node );
++		}
++
++		public static void restoreFromBundle( Bundle bundle ) {
++			reset();
++			Bundle node = bundle.getBundle( NODE );
++			if (!node.isNull()) {
++				spawned = node.getBoolean( "spawned" );
++				given = node.getBoolean( "given" );
++				rewarded = node.getBoolean( "rewarded" );
++				killed = node.getInt( "killed" );
++				total = node.getInt( "total" );
++			}
++		}
++	}
++}
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/SewerLevel.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/SewerLevel.java
+index 270bfa5..6562a08 100644
+--- a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/SewerLevel.java
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/SewerLevel.java
+@@ -21,6 +21,7 @@
+ 
+ package com.shatteredpixel.shatteredpixeldungeon.levels;
+ 
++import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.BountyHunter;
+ import com.shatteredpixel.shatteredpixeldungeon.Assets;
+ import com.shatteredpixel.shatteredpixeldungeon.Badges;
+ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+@@ -140,6 +141,7 @@ public class SewerLevel extends RegularLevel {
+ 	protected void createMobs() {
+ 		Ghost.Quest.spawn( this, roomExit );
+ 		super.createMobs();
++		BountyHunter.Quest.spawn( this );
+ 	}
+ 	
+ 	@Override
+diff --git a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/HeroSelectScene.java b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/HeroSelectScene.java
+index f62edb3..82735bf 100644
+--- a/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/HeroSelectScene.java
++++ b/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/HeroSelectScene.java
+@@ -77,6 +77,9 @@ import java.util.TimeZone;
+ 
+ public class HeroSelectScene extends PixelScene {
+ 
++	private static final HeroClass[] PLAYABLE = {
++			HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS };
++
+ 	private Image background;
+ 	private Image fadeLeft, fadeRight;
+ 	private IconButton btnFade; //only on landscape
+@@ -192,7 +195,7 @@ public class HeroSelectScene extends PixelScene {
+ 		infoButton.setSize(20, 21);
+ 		add(infoButton);
+ 
+-		for (HeroClass cl : HeroClass.values()){
++		for (HeroClass cl : PLAYABLE){
+ 			HeroBtn button = new HeroBtn(cl);
+ 			add(button);
+ 			heroBtns.add(button);
+@@ -822,7 +825,7 @@ public class HeroSelectScene extends PixelScene {
+ 			buttons.add(challengeButton);
+ 
+ 			int unlockedCount = 0;
+-			for (HeroClass cls : HeroClass.values()){
++			for (HeroClass cls : PLAYABLE){
+ 				if (cls.isUnlocked()) unlockedCount++;
+ 			}
+ 
+@@ -837,7 +840,7 @@ public class HeroSelectScene extends PixelScene {
+ 
+ 							HeroClass randomCls;
+ 							do {
+-								randomCls = Random.oneOf(HeroClass.values());
++								randomCls = Random.oneOf(PLAYABLE);
+ 							} while (!randomCls.isUnlocked());
+ 							setSelectedHero(randomCls);
+ 							GamesInProgress.randomizedClass = true;
+@@ -937,7 +940,7 @@ public class HeroSelectScene extends PixelScene {
+ 						if (chkHero.checked()){
+ 							HeroClass randomCls;
+ 							do {
+-								randomCls = Random.oneOf(HeroClass.values());
++								randomCls = Random.oneOf(PLAYABLE);
+ 							} while (!randomCls.isUnlocked());
+ 							setSelectedHero(randomCls);
+ 							GamesInProgress.randomizedClass = true;
