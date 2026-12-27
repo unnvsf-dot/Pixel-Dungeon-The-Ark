@@ -1,0 +1,23 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: |
+          git clone https://github.com/00-Evan/shattered-pixel-dungeon game
+          cd game
+          git checkout f04c9b092c9ebd8f7b2bb1e23fc67c30a39c3200
+          git apply ../mod.patch
+          ./gradlew android:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: game/android/build/outputs/apk/debug/*.apk
